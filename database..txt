@@ -1,0 +1,60 @@
+1. Create Database
+CREATE DATABASE FoodDeliveryDB;
+USE FoodDeliveryDB;
+2. Users Table
+CREATE TABLE Users (
+    UserID INT PRIMARY KEY AUTO_INCREMENT,
+    Name VARCHAR(100),
+    Email VARCHAR(100),
+    Phone VARCHAR(20),
+    Address VARCHAR(200)
+);
+3. Restaurants Table
+CREATE TABLE Restaurants (
+    RestaurantID INT PRIMARY KEY AUTO_INCREMENT,
+    Name VARCHAR(100),
+    Location VARCHAR(150)
+);
+4. Food Items Table
+CREATE TABLE FoodItems (
+    FoodID INT PRIMARY KEY AUTO_INCREMENT,
+    RestaurantID INT,
+    FoodName VARCHAR(100),
+    Price DECIMAL(10,2),
+    FOREIGN KEY (RestaurantID) REFERENCES Restaurants(RestaurantID)
+);
+5. Orders Table
+CREATE TABLE Orders (
+    OrderID INT PRIMARY KEY AUTO_INCREMENT,
+    UserID INT,
+    OrderDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    TotalAmount DECIMAL(10,2),
+    FOREIGN KEY (UserID) REFERENCES Users(UserID)
+);
+6. Order Details Table
+CREATE TABLE OrderDetails (
+    OrderDetailID INT PRIMARY KEY AUTO_INCREMENT,
+    OrderID INT,
+    FoodID INT,
+    Quantity INT,
+    SubTotal DECIMAL(10,2),
+    FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
+    FOREIGN KEY (FoodID) REFERENCES FoodItems(FoodID)
+);
+ 7. Insert Sample Data
+INSERT INTO Users (Name, Email, Phone, Address)
+VALUES ('Ali Khan', 'ali@gmail.com', '03001234567', 'Karachi');
+
+INSERT INTO Restaurants (Name, Location)
+VALUES ('Pizza Hub', 'Clifton Karachi');
+
+INSERT INTO FoodItems (RestaurantID, FoodName, Price)
+VALUES (1, 'Pepperoni Pizza', 1200.00);
+8. View Orders
+SELECT * FROM Orders;
+9. Join Query (Full Order Details)
+SELECT o.OrderID, u.Name, f.FoodName, od.Quantity, od.SubTotal
+FROM Orders o
+JOIN Users u ON o.UserID = u.UserID
+JOIN OrderDetails od ON o.OrderID = od.OrderID
+JOIN FoodItems f ON od.FoodID = f.FoodID;
